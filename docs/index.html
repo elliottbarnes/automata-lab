@@ -1,17 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-eb-mode="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compile a regular expression into an NFA, a DFA, and a minimal DFA. Step through the machines and inspect every transition.">
   <meta name="theme-color" content="#101411"><title>Automata Lab — watch a regex become a machine</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101411'/%3E%3Ccircle cx='32' cy='32' r='19' stroke='%23c6f28e' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='13' stroke='%23c6f28e' stroke-width='2' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="portfolio-system.css">
 </head>
-<body>
+<body class="eb-page">
+<header class="eb-mast">
+    <div class="eb-identity">
+      <a href="https://elliottbarnes.ca/#automata-lab" aria-label="Elliott Barnes portfolio, Automata Lab project"><span class="eb-mark" aria-hidden="true">EB</span>Portfolio</a>
+      <span class="eb-name">Automata Lab</span>
+    </div>
+    <nav aria-label="Project links">
+      <a href="https://github.com/elliottbarnes/automata-lab">Source <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 <div class="shell">
-  <header class="masthead"><a class="brand" href="./" aria-label="Automata Lab home"><span class="brand-icon" aria-hidden="true">◎</span> automata<span class="brand-light">/lab</span></a><div class="header-right"><span class="status-dot"></span><span class="local-label">RUNS IN YOUR BROWSER</span><a href="https://github.com/elliottbarnes/automata-lab" target="_blank" rel="noreferrer">Source ↗</a></div></header>
   <main>
-    <section class="intro"><div><p class="eyebrow">FINITE MACHINES. INFINITE POSSIBILITIES.</p><h1>A regex, <span>under the hood.</span></h1><p class="lede">Build it. Reduce it. Follow every transition.</p></div><div class="version-label">THOMPSON → SUBSET → MINIMAL<br><span>AN INTERACTIVE COMPILER EXPLORER</span></div></section>
+    <section class="intro"><div><h1 class="eb-title">Inside a <span>regular expression.</span></h1><p class="lede">Compile a pattern, then step through a string to see which transitions lead to a match.</p></div><div class="version-label">THOMPSON → SUBSET → MINIMAL</div></section>
     <div class="workbench">
       <aside class="controls panel">
         <form id="compile-form"><label class="field-label" for="pattern"><span>01 / EXPRESSION</span><span id="pattern-count">10 / 256</span></label><div class="expression-field"><span aria-hidden="true">/</span><input id="pattern" name="pattern" value="(a|b)*abb" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="257" aria-describedby="syntax-hint"><span aria-hidden="true">/</span></div><p class="hint" id="syntax-hint">Full-string matching · printable ASCII</p><div class="examples" aria-label="Example patterns"><button type="button" data-example="suffix" class="example active">Suffix</button><button type="button" data-example="identifier" class="example">Identifier</button><button type="button" data-example="email" class="example">Email shape</button></div><button class="compile-button" id="compile-button" type="submit">Compile expression <span aria-hidden="true">↗</span></button></form>
