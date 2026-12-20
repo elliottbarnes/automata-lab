@@ -7,11 +7,12 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101411'/%3E%3Ccircle cx='32' cy='32' r='19' stroke='%23c6f28e' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='13' stroke='%23c6f28e' stroke-width='2' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
   <link rel="stylesheet" href="portfolio-system.css">
+  <link rel="canonical" href="https://elliottbarnes.github.io/automata-lab/">
 </head>
 <body class="eb-page">
 <header class="eb-mast">
     <div class="eb-identity">
-      <a href="https://elliottbarnes.ca/#automata-lab" aria-label="Elliott Barnes portfolio, Automata Lab project"><span class="eb-mark" aria-hidden="true">EB</span>Portfolio</a>
+      <a href="https://elliottbarnes.ca/#automata-lab" aria-label="EB Portfolio, Elliott Barnes, Automata Lab project"><span class="eb-mark" aria-hidden="true">EB</span> Portfolio</a>
       <span class="eb-name"><img class="eb-stamp" src="stamp.png" alt="" width="26" height="26">Automata Lab</span>
     </div>
     <nav aria-label="Project links">
@@ -29,7 +30,7 @@
         <label class="field-label" for="test-input">02 / TEST STRING</label><input id="test-input" class="test-input" value="aabb" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="513" aria-describedby="input-hint"><p class="hint" id="input-hint">Try a string, then walk through the machine.</p><div id="input-error" class="error" role="alert" hidden></div>
         <div class="verdict" id="verdict" role="status"><span class="verdict-icon">✓</span><div><strong>Accepted</strong><small>The complete string matches.</small></div></div>
         <div class="trace-controls"><button id="reset" type="button" aria-label="Reset to start">↺</button><button id="back" type="button" aria-label="Previous character">←</button><button id="step" type="button">Step →</button><button id="finish" type="button" aria-label="Jump to result">⇥</button></div>
-        <div class="tape" id="tape" aria-label="Input trace"></div><p class="trace-caption" id="trace-caption" aria-live="polite"></p>
+        <div class="tape" id="tape" role="group" aria-label="Input trace"></div><p class="trace-caption" id="trace-caption" aria-live="polite"></p>
         <details class="syntax"><summary>Language & limits <span>+</span></summary><div><p><code>ab</code> concatenation · <code>a|b</code> choice · <code>(ab)</code> grouping</p><p><code>a*</code> zero or more · <code>a+</code> one or more · <code>a?</code> optional</p><p><code>.</code> any printable ASCII character · <code>[a-z]</code> class · <code>[^a]</code> complement</p><p>Escape punctuation with <code>\</code>. Empty patterns and empty alternatives match the empty string.</p><p>Alphabet: 95 characters, space through <code>~</code>. No Unicode, flags, anchors, lookaround, backreferences, <code>\d</code>, or counted repetition.</p><p>256 pattern characters · 512 input characters · 512 NFA states · 128 DFA states · 2M compilation operations. Compilation runs in a cancellable worker.</p></div></details>
       </aside>
       <section class="explorer panel" aria-label="Automaton explorer">
